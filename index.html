@@ -3,170 +3,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quinn Qin — AI × Education Portfolio</title>
+<title>Quinn Qin — AI × Education</title>
 <style>
 /* ============================================
-   DESIGN TOKENS — Bright Education Tech
+   DESIGN TOKENS
    ============================================ */
 :root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --text: #1e293b;
-  --text2: #64748b;
-  --accent: #2563eb;        /* Primary blue */
-  --accent2: #0ea5e9;       /* Sky blue for gradients */
-  --green: #059669;          /* Success / STEM */
-  --amber: #d97706;          /* Warm accent */
-  --rose: #e11d48;           /* Energy */
-  --border: #e2e8f0;
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow: 0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.06);
-  --shadow-md: 0 4px 6px rgba(0,0,0,.04), 0 12px 16px rgba(0,0,0,.04);
-  --max: 1100px;
+  --bg:        #f9fafb;
+  --surface:   #ffffff;
+  --text:      #0f172a;
+  --text2:     #475569;
+  --text3:     #94a3b8;
+  --accent:    #2563eb;
+  --accent2:   #3b82f6;
+  --accent3:   #60a5fa;
+  --emerald:   #059669;
+  --emerald2:  #10b981;
+  --amber:     #d97706;
+  --violet:    #7c3aed;
+  --rose:      #e11d48;
+  --border:    #e2e8f0;
+  --border2:   #f1f5f9;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.03);
+  --shadow:    0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,.06), 0 1px 4px rgba(0,0,0,.04);
+  --radius:    16px;
+  --radius-sm: 12px;
+  --max:       1120px;
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Subtle dot pattern overlay */
+body::before {
+  content: '';
+  position: fixed; inset:0; z-index:0; pointer-events:none; opacity:.4;
+  background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* All content above dots */
+nav, section, footer { position:relative; z-index:1; }
 
 /* ===== NAV ===== */
 nav {
   position: sticky; top:0; z-index:100;
-  background: rgba(248,250,252,0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(249,250,251,.85);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   border-bottom: 1px solid var(--border);
-  padding: 14px 0;
 }
 .nav-inner {
-  max-width: var(--max); margin:0 auto; padding:0 24px;
+  max-width: var(--max); margin:0 auto; padding:16px 28px;
   display:flex; justify-content:space-between; align-items:center;
 }
-.nav-logo { font-weight:700; font-size:17px; color:var(--text); letter-spacing:-0.3px; }
-.nav-links { display:flex; gap:20px; align-items:center; }
-.nav-links a { text-decoration:none; color:var(--text2); font-size:14px; font-weight:500; transition:color .2s; }
-.nav-links a:hover { color:var(--accent); }
+.nav-logo {
+  font-weight:700; font-size:18px; color: var(--text);
+  display:flex; align-items:center; gap:8px;
+}
+.nav-logo .dot {
+  width:8px; height:8px; border-radius:50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+}
+.nav-links { display:flex; gap:28px; align-items:center; }
+.nav-links a {
+  text-decoration:none; color: var(--text2); font-size:14px; font-weight:500;
+  transition:color .2s; position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px;
+  background:var(--accent); border-radius:1px; transition:width .2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width:100%; }
 
 /* ===== HERO ===== */
-.hero {
-  padding: 80px 24px 64px; text-align:center; max-width:700px; margin:0 auto;
+.hero-section {
+  padding: 100px 28px 80px; text-align:center;
+  max-width: 720px; margin:0 auto;
 }
-.hero-greeting {
-  display:inline-block; background:linear-gradient(135deg,#dbeafe,#e0e7ff);
-  color:var(--accent); font-size:13px; font-weight:600;
-  padding:5px 16px; border-radius:20px; margin-bottom:20px;
+.hero-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 1px solid #bfdbfe; color: var(--accent);
+  font-size:13px; font-weight:600; padding:6px 16px;
+  border-radius: 24px; margin-bottom: 24px;
 }
-.hero h1 { font-size:46px; font-weight:800; letter-spacing:-1px; line-height:1.15; margin-bottom:12px; }
-.hero h1 .hl { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-.hero .sub { font-size:18px; color:var(--text2); max-width:520px; margin:0 auto 28px; }
-.hero .tags { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
-.tag {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:20px; padding:6px 16px; font-size:13px; color:var(--text2);
-  box-shadow:var(--shadow);
-}
+.hero-badge .pulse { width:7px; height:7px; border-radius:50%; background:var(--emerald2); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
 
-/* ===== SECTIONS ===== */
-section { max-width:var(--max); margin:0 auto; padding:64px 24px; }
-.sec-label {
-  font-size:12px; text-transform:uppercase; letter-spacing:2px;
-  color:var(--accent); font-weight:700; margin-bottom:8px;
+.hero-section h1 {
+  font-size: 52px; font-weight:800; letter-spacing:-1.5px;
+  line-height:1.12; margin-bottom:16px; color: var(--text);
 }
-.sec-title { font-size:30px; font-weight:700; margin-bottom:32px; letter-spacing:-0.3px; }
+.hero-section h1 .hl {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--violet) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-section .sub {
+  font-size:18px; color: var(--text2); line-height:1.65;
+  max-width:540px; margin:0 auto 32px;
+}
+.hero-tags { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.hero-tags span {
+  font-size:12px; font-weight:600; color: var(--text2);
+  padding:6px 14px; border-radius:20px;
+  background: var(--surface); border:1px solid var(--border);
+  box-shadow: var(--shadow-sm); transition: all .2s;
+}
+.hero-tags span:hover { border-color: var(--accent3); color: var(--accent); }
+
+/* ===== SECTION HEADERS ===== */
+section { max-width:var(--max); margin:0 auto; padding:88px 28px; }
+.sec-eyebrow {
+  font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:3px; color: var(--accent); margin-bottom:12px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-eyebrow::after {
+  content:''; flex:1; height:1px; background:var(--border);
+}
+.sec-title { font-size:36px; font-weight:700; letter-spacing:-0.5px; margin-bottom:44px; }
 
 /* ===== PROJECT GRID ===== */
 .projects-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(310px, 1fr));
-  gap:24px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
 }
-.project-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:var(--radius); overflow:hidden;
-  transition:transform .2s, box-shadow .2s;
-  box-shadow:var(--shadow);
+.proj-card {
+  background: var(--surface); border:1px solid var(--border);
+  border-radius: var(--radius); overflow:hidden;
+  box-shadow: var(--shadow); transition: all .3s cubic-bezier(.4,0,.2,1);
+  display:flex; flex-direction:column;
 }
-.project-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
-.card-preview {
-  height:170px; display:flex; align-items:center; justify-content:center;
-  font-size:42px;
+.proj-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: #cbd5e1;
 }
-.card-preview.b1 { background:linear-gradient(135deg,#dbeafe,#bfdbfe); }
-.card-preview.b2 { background:linear-gradient(135deg,#d1fae5,#a7f3d0); }
-.card-preview.b3 { background:linear-gradient(135deg,#fef3c7,#fde68a); }
-.card-preview.b4 { background:linear-gradient(135deg,#ede9fe,#ddd6fe); }
-.card-preview.b5 { background:linear-gradient(135deg,#fce7f3,#fbcfe8); }
-.card-preview.b6 { background:linear-gradient(135deg,#e0f2fe,#bae6fd); }
-.card-body { padding:22px; }
-.card-body h3 { font-size:17px; font-weight:700; margin-bottom:6px; }
-.card-body .stack { font-size:12px; color:var(--accent); font-weight:600; margin-bottom:10px; }
-.card-body p { font-size:13px; color:var(--text2); margin-bottom:16px; line-height:1.55; }
-.card-links { display:flex; gap:10px; flex-wrap:wrap; }
+.proj-preview {
+  height: 160px; display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.proj-preview::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.03) 100%);
+}
+/* Gradient backgrounds for previews */
+.proj-preview.p1 { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%); }
+.proj-preview.p2 { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #a7f3d0 100%); }
+.proj-preview.p3 { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%); }
+.proj-preview.p4 { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #ddd6fe 100%); }
+.proj-preview.p5 { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%); }
+.proj-preview.p6 { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%); }
+.proj-preview.p7 { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%); }
+
+.proj-icon {
+  font-size:44px; position:relative; z-index:1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.08));
+}
+.proj-body { padding:20px 22px 22px; flex:1; display:flex; flex-direction:column; }
+.proj-body h3 { font-size:17px; font-weight:700; margin-bottom:4px; letter-spacing:-0.2px; }
+.proj-body .stack {
+  font-size:11px; font-weight:700; color: var(--accent);
+  text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;
+}
+.proj-body p { font-size:13px; color: var(--text2); line-height:1.6; margin-bottom:18px; flex:1; }
+.proj-links { display:flex; gap:10px; flex-wrap:wrap; }
+
+/* ===== BUTTONS ===== */
 .btn {
-  display:inline-flex; align-items:center; gap:4px;
-  padding:7px 16px; border-radius:20px;
-  font-size:13px; font-weight:600; text-decoration:none;
-  transition:all .2s; border:1px solid transparent;
+  display:inline-flex; align-items:center; gap:5px; padding:8px 18px;
+  border-radius:24px; font-size:13px; font-weight:600; text-decoration:none;
+  transition:all .2s; border:1px solid transparent; cursor:pointer;
+  letter-spacing: 0.2px;
 }
-.btn-fill { background:var(--accent); color:#fff; }
-.btn-fill:hover { background:#1d4ed8; }
-.btn-outline { background:transparent; color:var(--text); border-color:var(--border); }
-.btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+.btn-pri { background: var(--accent); color:#fff; box-shadow:0 2px 8px rgba(37,99,235,.25); }
+.btn-pri:hover { background:#1d4ed8; box-shadow:0 4px 12px rgba(37,99,235,.35); transform:translateY(-1px); }
+.btn-sec { background:transparent; color:var(--text); border-color:var(--border); }
+.btn-sec:hover { border-color:var(--accent); color:var(--accent); background:#f8faff; }
+.btn-ghost { background:transparent; color:var(--text2); border-color:transparent; }
+.btn-ghost:hover { color:var(--accent); background:#f1f5f9; }
 
-/* ===== COURSE PROJECTS ===== */
-.course-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+/* ===== COURSEWORK ===== */
+.course-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; }
 .course-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:var(--radius-sm); padding:22px;
-  box-shadow:var(--shadow); transition:transform .2s;
+  background: var(--surface); border:1px solid var(--border);
+  border-radius: var(--radius-sm); padding:24px; position:relative;
+  box-shadow: var(--shadow-sm); transition:all .25s;
 }
-.course-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
-.course-card .grade {
-  display:inline-block; font-size:11px; font-weight:700; letter-spacing:1px;
-  padding:3px 10px; border-radius:12px; margin-bottom:10px;
+.course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: #cbd5e1;
 }
-.course-card .grade.stem { background:#dbeafe; color:#1d4ed8; }
-.course-card .grade.design { background:#d1fae5; color:#059669; }
-.course-card .grade.tech { background:#fef3c7; color:#b45309; }
-.course-card h3 { font-size:15px; font-weight:700; margin-bottom:6px; }
-.course-card p { font-size:12px; color:var(--text2); line-height:1.55; }
+.course-card::before {
+  content:''; position:absolute; top:0; left:24px; right:24px;
+  height:3px; border-radius:0 0 3px 3px;
+}
+.course-card.stem::before { background: linear-gradient(90deg,var(--accent),var(--accent3)); }
+.course-card.design::before { background: linear-gradient(90deg,var(--emerald),var(--emerald2)); }
+.course-card.tech::before { background: linear-gradient(90deg,var(--amber),#fbbf24); }
+.course-card .cc-tag {
+  display:inline-block; font-size:10px; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; padding:3px 10px; border-radius:12px; margin-bottom:12px;
+}
+.cc-tag.stem { background:#eff6ff; color:var(--accent); }
+.cc-tag.design { background:#ecfdf5; color:var(--emerald); }
+.cc-tag.tech { background:#fffbeb; color:var(--amber); }
+.course-card h3 { font-size:15px; font-weight:700; margin-bottom:6px; letter-spacing:-0.2px; }
+.course-card p { font-size:12px; color:var(--text2); line-height:1.6; }
 
-/* ===== STORYBOOK ===== */
-.storybook-block {
-  background:linear-gradient(135deg,#fef2f2,#fce7f3);
-  border-radius:var(--radius); padding:36px; display:flex; gap:28px;
-  align-items:center; flex-wrap:wrap;
+/* ===== ABOUT ===== */
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.about-col h3 {
+  font-size:14px; font-weight:700; color:var(--accent); margin-bottom:14px;
+  text-transform:uppercase; letter-spacing:1.5px;
+  display:flex; align-items:center; gap:8px;
 }
-.storybook-block .sb-icon { font-size:56px; flex-shrink:0; }
-.storybook-block h3 { font-size:18px; font-weight:700; margin-bottom:6px; }
-.storybook-block p { font-size:13px; color:var(--text2); margin-bottom:14px; max-width:500px; }
+.about-col h3::before { content:''; width:4px; height:4px; border-radius:50%; background:var(--accent); }
+.about-col p { font-size:14px; color:var(--text2); line-height:1.7; margin-bottom:18px; }
+.about-col .info-list { list-style:none; }
+.about-col .info-list li {
+  font-size:13px; color:var(--text2); padding:6px 0;
+  display:flex; align-items:center; gap:8px;
+}
+.about-col .info-list li .li-icon { font-size:14px; width:20px; text-align:center; flex-shrink:0; }
+.cv-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
 
-/* ===== CAPSTONE ===== */
-.capstone-block {
-  background:linear-gradient(135deg,#ecfdf5,#d1fae5);
-  border-radius:var(--radius); padding:36px; display:flex; gap:28px;
-  align-items:center; flex-wrap:wrap;
+/* ===== CONTACT ===== */
+.contact-section {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f5f3ff 100%);
+  border-radius: var(--radius); margin: 0 28px 60px !important;
+  padding: 56px 48px !important;
+  max-width: var(--max) !important;
+  border: 1px solid var(--border);
 }
-.capstone-block .cs-icon { font-size:52px; flex-shrink:0; }
-.capstone-block h3 { font-size:18px; font-weight:700; margin-bottom:6px; }
-.capstone-block p { font-size:13px; color:var(--text2); margin-bottom:14px; max-width:500px; }
+.contact-section .sec-eyebrow::after { display:none; }
+.contact-section .sec-title { margin-bottom:16px; }
+.contact-section .sub-p { color:var(--text2); font-size:15px; margin-bottom:28px; max-width:480px; }
+.contact-row { display:flex; gap:12px; flex-wrap:wrap; }
 
 /* ===== FOOTER ===== */
-footer { text-align:center; padding:40px 24px; color:var(--text2); font-size:13px; border-top:1px solid var(--border); }
+footer {
+  text-align:center; padding:36px 28px; color:var(--text3); font-size:12px;
+  border-top:1px solid var(--border);
+}
 
 /* ===== RESPONSIVE ===== */
-@media (max-width:640px) {
-  .hero h1 { font-size:32px; }
-  .sec-title { font-size:24px; }
-  section { padding:48px 20px; }
+@media (max-width:768px) {
+  .hero-section h1 { font-size:34px; }
+  .sec-title { font-size:28px; }
+  section { padding:56px 20px; }
+  .about-grid { grid-template-columns:1fr; gap:32px; }
+  .contact-section { padding:36px 24px !important; margin:0 16px 40px !important; }
   .nav-links { display:none; }
-  .storybook-block, .capstone-block { flex-direction:column; text-align:center; }
 }
 </style>
 </head>
@@ -175,7 +278,7 @@ footer { text-align:center; padding:40px 24px; color:var(--text2); font-size:13p
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <span class="nav-logo">Quinn Qin</span>
+    <div class="nav-logo"><span class="dot"></span>Quinn Qin</div>
     <div class="nav-links">
       <a href="#projects">Projects</a>
       <a href="#courses">Coursework</a>
@@ -186,119 +289,119 @@ footer { text-align:center; padding:40px 24px; color:var(--text2); font-size:13p
 </nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-greeting">👋 Hi, I'm Quinn</div>
-  <h1>AI × Education — <span class="hl">Building tools that help teachers teach and students learn</span></h1>
+<div class="hero-section">
+  <div class="hero-badge"><span class="pulse"></span>Open to AI × Education roles</div>
+  <h1>I build <span class="hl">AI tools</span> that help teachers teach &amp; students learn</h1>
   <p class="sub">
-    STEM educator turned AI builder. I design learning tools, write curriculum, and train teachers to use AI — grounded in 5 years of frontline K-12 math teaching in mainland China.
+    STEM educator turned AI builder. 5 years of frontline K-12 math teaching. I design learning tools, write curriculum, and train teachers — grounded in what classrooms actually need.
   </p>
-  <div class="tags">
-    <span class="tag">🎓 MEd STEM @ HKU</span>
-    <span class="tag">🧑‍🏫 K-12 Math Teaching 5yr</span>
-    <span class="tag">🤖 AI-Powered Learning</span>
-    <span class="tag">📐 Curriculum Design</span>
-    <span class="tag">🎮 Game-Based Learning</span>
+  <div class="hero-tags">
+    <span>MEd STEM @ HKU</span>
+    <span>K-12 Math 5yr</span>
+    <span>AI Learning Design</span>
+    <span>Curriculum Dev</span>
+    <span>Game-Based Learning</span>
   </div>
-</section>
+</div>
 
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="sec-label">Projects</div>
-  <div class="sec-title">What I've Built</div>
+  <div class="sec-eyebrow">Selected Work</div>
+  <div class="sec-title">Projects</div>
 
   <div class="projects-grid">
 
     <!-- VOCABEXERCISES -->
-    <div class="project-card">
-      <div class="card-preview b1">⌨️</div>
-      <div class="card-body">
+    <div class="proj-card">
+      <div class="proj-preview p1"><span class="proj-icon">⌨️</span></div>
+      <div class="proj-body">
         <h3>VOCABEXERCISES</h3>
         <div class="stack">HTML · CSS · JavaScript</div>
-        <p>A typing-based memorization tool for DSE English vocabulary. Students type words while seeing definitions — combining muscle memory with visual learning for stronger recall.</p>
-        <div class="card-links">
-          <a href="https://vocabexercises.vercel.app" class="btn btn-fill" target="_blank">Live Demo ↗</a>
-          <a href="https://github.com/qintianquinn-cpu/VOCABEXERCISES" class="btn btn-outline" target="_blank">GitHub</a>
+        <p>A typing-based vocabulary memorization tool for DSE English. Combines muscle memory with visual learning — students type words while seeing definitions for stronger recall.</p>
+        <div class="proj-links">
+          <a href="https://vocabexercises.vercel.app" class="btn btn-pri" target="_blank">Live Demo</a>
+          <a href="https://github.com/qintianquinn-cpu/VOCABEXERCISES" class="btn btn-sec" target="_blank">GitHub</a>
         </div>
       </div>
     </div>
 
     <!-- AI Apartment -->
-    <div class="project-card">
-      <div class="card-preview b2">🏘️</div>
-      <div class="card-body">
-        <h3>AI Apartment — Career Exploration Game</h3>
+    <div class="proj-card">
+      <div class="proj-preview p2"><span class="proj-icon">🏘️</span></div>
+      <div class="proj-body">
+        <h3>AI Apartment</h3>
         <div class="stack">JavaScript · Phaser.js · React</div>
-        <p>A pixel-art career exploration game set in a virtual apartment building. Players knock on doors, talk to NPCs from different professions, and discover career paths through dialogue and quests — forming their own professional development journey.</p>
-        <div class="card-links">
-          <a href="https://ai-apartment-pnc1.vercel.app" class="btn btn-fill" target="_blank">Live Demo ↗</a>
-          <a href="https://github.com/qintianquinn-cpu/ai-town" class="btn btn-outline" target="_blank">GitHub</a>
+        <p>A pixel-art career exploration game. Players knock on doors in a virtual apartment, talk to NPCs from different professions, and discover career paths through dialogue and quests.</p>
+        <div class="proj-links">
+          <a href="https://ai-apartment-pnc1.vercel.app" class="btn btn-pri" target="_blank">Live Demo</a>
+          <a href="https://github.com/qintianquinn-cpu/ai-town" class="btn btn-sec" target="_blank">GitHub</a>
         </div>
       </div>
     </div>
 
     <!-- Teaching Assistant -->
-    <div class="project-card">
-      <div class="card-preview b3">📋</div>
-      <div class="card-body">
+    <div class="proj-card">
+      <div class="proj-preview p3"><span class="proj-icon">📋</span></div>
+      <div class="proj-body">
         <h3>AI Teaching Assistant</h3>
         <div class="stack">Next.js · FastAPI · PostgreSQL · DeepSeek</div>
-        <p>A full-stack AI platform for teachers: auto-generate lesson plans, search resources, analyze classroom feedback, and diagnose student performance from CSV grade data.</p>
-        <div class="card-links">
-          <a href="https://frontend-livid-five-59.vercel.app" class="btn btn-fill" target="_blank">Live Demo ↗</a>
-          <a href="https://github.com/qintianquinn-cpu/teaching-assistant" class="btn btn-outline" target="_blank">GitHub</a>
+        <p>A full-stack platform for teachers: auto-generate lesson plans, search instructional resources, analyze classroom feedback, and diagnose student performance from CSV grade data.</p>
+        <div class="proj-links">
+          <a href="https://frontend-livid-five-59.vercel.app" class="btn btn-pri" target="_blank">Live Demo</a>
+          <a href="https://github.com/qintianquinn-cpu/teaching-assistant" class="btn btn-sec" target="_blank">GitHub</a>
         </div>
       </div>
     </div>
 
     <!-- Agentic AI Roadmap -->
-    <div class="project-card">
-      <div class="card-preview b4">🗺️</div>
-      <div class="card-body">
-        <h3>Agentic AI Learning Roadmap</h3>
-        <div class="stack">Trilingual · 繁體中文 / English / 簡體中文</div>
-        <p>A curated roadmap of 240+ resources for learning agentic AI — from LLM basics to multi-agent systems. Trilingual with hands-on examples.</p>
-        <div class="card-links">
-          <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/" class="btn btn-fill" target="_blank">Live Demo ↗</a>
-          <a href="https://github.com/qintianquinn-cpu/awesome-agentic-ai-zh" class="btn btn-outline" target="_blank">GitHub</a>
+    <div class="proj-card">
+      <div class="proj-preview p4"><span class="proj-icon">🗺️</span></div>
+      <div class="proj-body">
+        <h3>Agentic AI Roadmap</h3>
+        <div class="stack">Trilingual · 繁中 / EN / 简中</div>
+        <p>A curated roadmap of 240+ resources for learning agentic AI — from LLM basics to multi-agent systems. Trilingual with hands-on examples and interactive learning paths.</p>
+        <div class="proj-links">
+          <a href="https://wenyuchiou.github.io/awesome-agentic-ai-zh/" class="btn btn-pri" target="_blank">Live Demo</a>
+          <a href="https://github.com/qintianquinn-cpu/awesome-agentic-ai-zh" class="btn btn-sec" target="_blank">GitHub</a>
         </div>
       </div>
     </div>
 
-    <!-- Bottle App -->
-    <div class="project-card">
-      <div class="card-preview b5">⏳</div>
-      <div class="card-body">
-        <h3>Bottle — Reflective Time Awareness</h3>
+    <!-- Bottle -->
+    <div class="proj-card">
+      <div class="proj-preview p5"><span class="proj-icon">⏳</span></div>
+      <div class="proj-body">
+        <h3>Bottle</h3>
         <div class="stack">HTML · CSS · JavaScript</div>
-        <p>A minimalist daily time tracker that visualizes your focus, breaks, and deep work. Inspired by the idea that awareness — not willpower — is the key to time management.</p>
-        <div class="card-links">
-          <a href="https://bottle-app-two.vercel.app" class="btn btn-fill" target="_blank">Live Demo ↗</a>
+        <p>A minimalist daily time tracker that visualizes focus, breaks, and deep work. Built on the belief that awareness — not willpower — is the key to better time management.</p>
+        <div class="proj-links">
+          <a href="https://bottle-app-two.vercel.app" class="btn btn-pri" target="_blank">Live Demo</a>
         </div>
       </div>
     </div>
 
     <!-- AI Picture Book -->
-    <div class="project-card">
-      <div class="card-preview b6">📖</div>
-      <div class="card-body">
-        <h3>AI-Made Picture Book</h3>
-        <div class="stack">AI-Generated · Canva · Print-Ready</div>
-        <p>A children's picture book concept created entirely with AI tools — from story generation to illustration. Exploring the creative potential of generative AI in narrative design.</p>
-        <div class="card-links">
-          <span style="font-size:12px;color:var(--text2);">📚 《不一样的勇气》</span>
+    <div class="proj-card">
+      <div class="proj-preview p6"><span class="proj-icon">📖</span></div>
+      <div class="proj-body">
+        <h3>AI Picture Book</h3>
+        <div class="stack">AI-Generated · Canva</div>
+        <p>A children's picture book created entirely with generative AI — from story concept to illustration. Exploring the creative potential of AI in narrative and visual storytelling.</p>
+        <div class="proj-links">
+          <span class="btn btn-ghost" style="cursor:default;">《不一样的勇气》</span>
         </div>
       </div>
     </div>
 
     <!-- Capstone -->
-    <div class="project-card">
-      <div class="card-preview b3">🎓</div>
-      <div class="card-body">
-        <h3>AI Workshop for Primary Math Teachers</h3>
-        <div class="stack">Capstone Project · HKU MEd STEM</div>
-        <p>Designed a 90-min online PD workshop helping under-resourced math teachers leverage free AI tools. Built on interviews with 10 in-service teachers + ADDIE instructional design.</p>
-        <div class="card-links">
-          <a href="https://workshop-website-xi.vercel.app" class="btn btn-fill" target="_blank">Live Site ↗</a>
+    <div class="proj-card">
+      <div class="proj-preview p7"><span class="proj-icon">🎓</span></div>
+      <div class="proj-body">
+        <h3>AI Workshop for Math Teachers</h3>
+        <div class="stack">Capstone · HKU MEd STEM</div>
+        <p>A 90-min online PD workshop helping under-resourced primary math teachers leverage free AI tools. Designed from 10 teacher interviews + ADDIE instructional design model.</p>
+        <div class="proj-links">
+          <a href="https://workshop-website-xi.vercel.app" class="btn btn-pri" target="_blank">Live Site</a>
         </div>
       </div>
     </div>
@@ -308,45 +411,45 @@ footer { text-align:center; padding:40px 24px; color:var(--text2); font-size:13p
 
 <!-- COURSEWORK -->
 <section id="courses">
-  <div class="sec-label">Coursework</div>
+  <div class="sec-eyebrow">Academic Work</div>
   <div class="sec-title">HKU MEDD 8895 — STEM Across the Curriculum</div>
 
   <div class="course-grid">
 
-    <div class="course-card">
-      <div class="grade stem">STEM · Activity Design</div>
-      <h3>🚀 Fly to the Moon</h3>
-      <p>Designed a STEM activity with crisis scenarios and AI testing/evaluation. Students plan a lunar mission while navigating real-world constraints — testing AI's ability to support scientific problem-solving under uncertainty.</p>
+    <div class="course-card stem">
+      <span class="cc-tag stem">Activity Design</span>
+      <h3>Fly to the Moon</h3>
+      <p>A STEM mission-planning activity with crisis scenarios and AI evaluation. Students navigate real-world constraints while testing AI's ability to support scientific problem-solving under uncertainty.</p>
     </div>
 
-    <div class="course-card">
-      <div class="grade design">Inquiry · Science</div>
-      <h3>📚 Book Bit — Collective Sense-Making</h3>
-      <p>Created a 60–80 min science inquiry activity grounded in sociocultural learning theory. Students reconstruct knowledge from fragmented evidence — experiencing authentic scientific debate, hypothesis testing, and paradigm shift.</p>
+    <div class="course-card design">
+      <span class="cc-tag design">Inquiry · Science</span>
+      <h3>Book Bit — Collective Sense-Making</h3>
+      <p>A 60–80 min inquiry activity grounded in sociocultural learning theory. Students reconstruct knowledge from fragmented evidence, experiencing authentic scientific debate and paradigm shift.</p>
     </div>
 
-    <div class="course-card">
-      <div class="grade tech">Digital Game · Career</div>
-      <h3>🔮 Know Future — Future Scanning Game</h3>
-      <p>Built a digital career-exploration game + accompanying lesson plan. Students scan future job trends, make decisions, and reflect on how career pathways evolve in a technology-driven world.</p>
+    <div class="course-card tech">
+      <span class="cc-tag tech">Digital Game</span>
+      <h3>Know Future — Career Scanning Game</h3>
+      <p>A digital career-exploration game with an accompanying lesson plan. Students scan future job trends and reflect on how career pathways evolve in a technology-driven world.</p>
     </div>
 
-    <div class="course-card">
-      <div class="grade stem">Wellness · Design</div>
-      <h3>🧘 At-Desk Exercise Break</h3>
-      <p>Designed a classroom wellness intervention with a design journal and detailed lesson plan. Integrating movement breaks into STEM learning to improve student focus and physical health.</p>
+    <div class="course-card stem">
+      <span class="cc-tag stem">Wellness · Design</span>
+      <h3>At-Desk Exercise Break</h3>
+      <p>A classroom wellness intervention with a design journal and lesson plan. Integrating movement breaks into STEM learning to improve focus and physical health.</p>
     </div>
 
-    <div class="course-card">
-      <div class="grade stem">CS · Unplugged</div>
-      <h3>💡 Algorithmic Thinking — Hands-On</h3>
-      <p>Developed an unplugged activity for immersive algorithmic thinking. Students physically enact sorting and searching algorithms — building computational thinking without touching a computer.</p>
+    <div class="course-card stem">
+      <span class="cc-tag stem">CS Unplugged</span>
+      <h3>Algorithmic Thinking — Hands-On</h3>
+      <p>An unplugged activity for immersive algorithmic thinking. Students physically enact sorting and searching algorithms — building computational thinking without computers.</p>
     </div>
 
-    <div class="course-card">
-      <div class="grade design">Society · Ethics</div>
-      <h3>🌍 Astrosociology</h3>
-      <p>Explored the intersection of space exploration and social science. How do human societies adapt to extraterrestrial environments? What ethical frameworks guide our decisions beyond Earth?</p>
+    <div class="course-card design">
+      <span class="cc-tag design">Society · Ethics</span>
+      <h3>Astrosociology</h3>
+      <p>Exploring how human societies adapt to extraterrestrial environments. What ethical frameworks guide our decisions beyond Earth? Intersection of space science and social science.</p>
     </div>
 
   </div>
@@ -354,61 +457,57 @@ footer { text-align:center; padding:40px 24px; color:var(--text2); font-size:13p
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="sec-label">About</div>
+  <div class="sec-eyebrow">Background</div>
   <div class="sec-title">Who I Am</div>
 
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px;">
-    <div>
-      <h3 style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:12px;">Background</h3>
-      <p style="font-size:14px;color:var(--text2);margin-bottom:16px;line-height:1.65;">
-        MEd in STEM Education at The University of Hong Kong. Former primary school math teacher with 5 years of frontline classroom experience. I build at the intersection of AI, pedagogy, and learning design — grounded in what classrooms actually need.
-      </p>
-      <ul style="list-style:none;font-size:13px;color:var(--text2);line-height:2;">
-        <li>🎓 MEd STEM, HKU (2025–2026)</li>
-        <li>🎓 B.Eng Industrial Design, Hohai University (GPA 4.09/5)</li>
-        <li>📜 Teaching Certificates: Math + Chemistry</li>
-        <li>💼 STEM TA @ TensorSpace, Hong Kong</li>
-        <li>💼 AI & Robotics Intern @ Campus X</li>
-        <li>💼 Math Textbook Editor @ Quyixian</li>
-        <li>🗣️ EN (IELTS 7.5) · 普通话 · 廣東話 (beginner)</li>
+  <div class="about-grid">
+    <div class="about-col">
+      <h3>Education &amp; Experience</h3>
+      <p>MEd in STEM Education at The University of Hong Kong. Former primary school math teacher with 5 years of frontline classroom experience in mainland China. I now build at the intersection of AI, pedagogy, and learning design.</p>
+      <ul class="info-list">
+        <li><span class="li-icon">🎓</span>MEd STEM Education, HKU (2025–2026)</li>
+        <li><span class="li-icon">🎓</span>B.Eng Industrial Design, Hohai University (211) — GPA 4.09/5</li>
+        <li><span class="li-icon">📜</span>Teaching Certificates: High School Math + Chemistry</li>
+        <li><span class="li-icon">💼</span>STEM TA @ TensorSpace, Hong Kong</li>
+        <li><span class="li-icon">💼</span>AI &amp; Robotics Intern @ Campus X, Hong Kong</li>
+        <li><span class="li-icon">💼</span>Math Textbook Editor @ Quyixian (《53随堂测》)</li>
+        <li><span class="li-icon">🗣️</span>EN (IELTS 7.5) · 普通话母语 · 廣東話 (beginner)</li>
       </ul>
     </div>
-    <div>
-      <h3 style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:12px;">What I Bring</h3>
-      <ul style="list-style:none;font-size:13px;color:var(--text2);line-height:2;">
-        <li>▸ 5 years teaching math — I know classroom realities</li>
-        <li>▸ AI tool builder — prompt engineering to full-stack apps</li>
-        <li>▸ Curriculum design — published math workbooks (《53随堂测》)</li>
-        <li>▸ Teacher trainer — designed & delivered AI PD workshops</li>
-        <li>▸ UX-aware — industrial design background</li>
-        <li>▸ Bilingual — English + Mandarin for HK's intl. scene</li>
+    <div class="about-col">
+      <h3>What I Bring</h3>
+      <ul class="info-list">
+        <li><span class="li-icon">▸</span>5 years teaching math — I understand classroom realities</li>
+        <li><span class="li-icon">▸</span>AI tool builder — from prompt engineering to full-stack apps</li>
+        <li><span class="li-icon">▸</span>Curriculum design — published math workbooks (《53随堂测》)</li>
+        <li><span class="li-icon">▸</span>Teacher trainer — designed &amp; delivered AI PD workshops</li>
+        <li><span class="li-icon">▸</span>UX-aware — industrial design background, user-centered thinking</li>
+        <li><span class="li-icon">▸</span>Bilingual — English + Mandarin for Hong Kong's international scene</li>
       </ul>
-
-      <h3 style="font-size:15px;font-weight:700;color:var(--accent);margin-top:24px;margin-bottom:12px;">CV / Resume</h3>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="https://www.linkedin.com/in/qin-tian-0b4a7b3a0/" class="btn btn-outline" target="_blank">LinkedIn ↗</a>
-        <a href="mailto:u3650754@connect.hku.hk" class="btn btn-fill">📧 Email Me</a>
+      <div class="cv-row">
+        <a href="https://www.linkedin.com/in/qin-tian-0b4a7b3a0/" class="btn btn-sec" target="_blank">LinkedIn</a>
+        <a href="mailto:u3650754@connect.hku.hk" class="btn btn-pri">Email Me</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-  <div class="sec-label">Contact</div>
-  <div class="sec-title">Let's Work Together</div>
-  <p style="color:var(--text2);font-size:15px;margin-bottom:24px;max-width:550px;">
+<div class="contact-section" id="contact">
+  <div class="sec-eyebrow">Get in Touch</div>
+  <div class="sec-title" style="margin-bottom:12px;">Let's Work Together</div>
+  <p class="sub-p">
     I'm looking for opportunities in AI-powered education — product design, curriculum development, or learning engineering. Based in Hong Kong.
   </p>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;">
-    <a href="mailto:u3650754@connect.hku.hk" class="btn btn-fill" style="padding:10px 22px;font-size:14px;">📧 u3650754@connect.hku.hk</a>
-    <a href="https://github.com/qintianquinn-cpu" class="btn btn-outline" target="_blank" style="padding:10px 22px;font-size:14px;">🐙 GitHub</a>
-    <a href="https://www.linkedin.com/in/qin-tian-0b4a7b3a0/" class="btn btn-outline" target="_blank" style="padding:10px 22px;font-size:14px;">💼 LinkedIn</a>
+  <div class="contact-row">
+    <a href="mailto:u3650754@connect.hku.hk" class="btn btn-pri" style="padding:10px 24px;font-size:14px;">u3650754@connect.hku.hk</a>
+    <a href="https://github.com/qintianquinn-cpu" class="btn btn-sec" target="_blank" style="padding:10px 24px;font-size:14px;">GitHub</a>
+    <a href="https://www.linkedin.com/in/qin-tian-0b4a7b3a0/" class="btn btn-sec" target="_blank" style="padding:10px 24px;font-size:14px;">LinkedIn</a>
   </div>
-</section>
+</div>
 
 <footer>
-  <p>© 2026 Quinn Qin · AI × Education · Built for better learning</p>
+  <p>© 2026 Quinn Qin · AI × Education</p>
 </footer>
 
 </body>
